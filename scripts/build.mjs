@@ -92,13 +92,14 @@ function packageCard(pack) {
 }
 
 const blocks = {
+  carCount: String(data.cars.length),
   credits: [
     creditCard('Головна: Mercedes-Benz 280 SL', 'hero-640.webp', data.heroPhoto),
     ...data.cars.map((car) => creditCard(car.name, `${car.image}-480.webp`, car.photo)),
   ].join('\n'),
-  featured: data.cars.slice(0, 3).map((car, i) => carCard(car, i, false)).join('\n'),
+  featured: data.cars.slice(0, 12).map((car, i) => carCard(car, i, false)).join('\n'),
   catalog: data.cars.map((car, i) => carCard(car, i, true)).join('\n'),
-  slides: data.cars.map((car, i) => `<div class="swiper-slide"><figure class="card overflow-hidden">${picture(car, '(min-width: 1024px) 400px, 85vw', ' class="aspect-[4/3] w-full object-cover"', i === 0)}<figcaption class="p-4"><span class="h3 block">${e(car.name)}</span><span class="text-sm text-muted">${yearText(car)} · ${formatMoney(car.rate)} за годину</span></figcaption></figure></div>`).join('\n'),
+  slides: data.cars.slice(0, 12).map((car, i) => `<div class="swiper-slide"><figure class="card overflow-hidden">${picture(car, '(min-width: 1536px) 480px, (min-width: 1024px) 400px, 85vw', ' class="aspect-[4/3] w-full object-cover"', i === 0)}<figcaption class="p-4"><span class="h3 block">${e(car.name)}</span><span class="text-sm text-muted">${yearText(car)} · ${formatMoney(car.rate)} за годину</span></figcaption></figure></div>`).join('\n'),
   filters: data.categories.map((c) => `<button type="button" class="chip" data-filter="${c.id}" aria-pressed="${c.id === 'all'}">${e(c.label)}</button>`).join('\n'),
   packages: data.packages.map(packageCard).join('\n'),
   reviews: data.reviews.map((r) => `<figure class="card p-6"><blockquote><p>«${e(r.text)}»</p></blockquote><figcaption class="mt-4 text-sm font-semibold text-muted">${e(r.author)} · ${e(r.event)}</figcaption></figure>`).join('\n'),

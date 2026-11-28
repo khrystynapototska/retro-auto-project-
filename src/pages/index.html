@@ -25,18 +25,18 @@
 <section class="section" aria-labelledby="whyTitle">
   <div class="wrap">
     <h2 id="whyTitle" class="h2 reveal">Чому обирають нас</h2>
-    <ul class="mt-8 grid gap-6 md:grid-cols-3">
-      <li class="card reveal p-6">
+    <ul class="mt-8 grid gap-6 md:grid-cols-3" data-stagger>
+      <li class="card p-6">
         <img class="h-14 w-14 rounded-xl bg-[#fffdd0] p-2" src="assets/icons/icon-price.png" alt="" width="56" height="56" loading="lazy">
         <h3 class="h3 mt-4">Зрозуміла ціна</h3>
         <p class="mt-2 text-muted">Калькулятор показує кожну позицію: оренду, водія, оформлення, знижки та збір.</p>
       </li>
-      <li class="card reveal p-6">
+      <li class="card p-6">
         <img class="h-14 w-14 rounded-xl bg-[#fffdd0] p-2" src="assets/icons/icon-insurance.png" alt="" width="56" height="56" loading="lazy">
         <h3 class="h3 mt-4">Водій у кошторисі</h3>
         <p class="mt-2 text-muted">Водія можна одразу додати до розрахунку й побачити, як це вплине на суму.</p>
       </li>
-      <li class="card reveal p-6">
+      <li class="card p-6">
         <img class="h-14 w-14 rounded-xl bg-[#fffdd0] p-2" src="assets/icons/icon-events.png" alt="" width="56" height="56" loading="lazy">
         <h3 class="h3 mt-4">Для різних подій</h3>
         <p class="mt-2 text-muted">Весільний кортеж, фотосесія, зустріч гостей чи ділова подія.</p>
@@ -49,9 +49,9 @@
   <div class="wrap">
     <div class="reveal flex flex-wrap items-end justify-between gap-3">
       <h2 id="featuredTitle" class="h2">Популярні автомобілі</h2>
-      <a class="inline-flex min-h-12 items-center font-semibold text-brand underline underline-offset-4" href="fleet.html">Увесь автопарк</a>
+      <a class="inline-flex min-h-12 items-center font-semibold text-brand underline underline-offset-4" href="fleet.html">Увесь автопарк: {{carCount}} авто</a>
     </div>
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" data-stagger>
 {{featured}}
     </div>
   </div>
@@ -61,7 +61,7 @@
   <div class="wrap">
     <h2 id="packagesTitle" class="h2 reveal">Готові пакети</h2>
     <p class="lead reveal mt-3">Суми пораховані тим самим калькулятором, тому на сайті вони не розходяться.</p>
-    <div class="reveal mt-8 grid gap-6 md:grid-cols-3">
+    <div class="mt-8 grid gap-6 md:grid-cols-3" data-stagger>
 {{packages}}
     </div>
   </div>
@@ -71,7 +71,7 @@
   <div class="wrap">
     <h2 id="reviewsTitle" class="h2 reveal">Відгуки клієнтів</h2>
     <p class="reveal mt-3 text-muted">Тексти демонстраційні: вони показують, як виглядатиме блок.</p>
-    <div class="reveal mt-8 grid gap-6 md:grid-cols-3">
+    <div class="mt-8 grid gap-6 md:grid-cols-3" data-stagger>
 {{reviews}}
     </div>
   </div>

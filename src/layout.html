@@ -23,6 +23,7 @@
 {{scripts}}</head>
 <body>
   <a class="absolute -top-24 left-4 z-[200] rounded-lg bg-btn px-4 py-3 text-btn-ink focus:top-2" href="{{self}}#main">Перейти до основного вмісту</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur">
     <div class="wrap flex flex-wrap items-center justify-between gap-x-4 py-3">
       <a class="inline-flex min-h-12 items-center gap-2" href="index.html" aria-label="Ретро Авто, на головну">
@@ -53,6 +54,10 @@
   <main id="main" tabindex="-1" class="focus:outline-none">
 {{content}}
   </main>
+
+  <button type="button" id="toTop" class="to-top" aria-label="Повернутися вгору">
+    <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <footer class="on-night bg-night text-white">
     <div class="wrap grid gap-8 py-12 md:grid-cols-3">

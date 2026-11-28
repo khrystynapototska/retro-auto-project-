@@ -1,4 +1,6 @@
 /* Спільне для всіх сторінок: тема, мобільне меню, поява блоків, відкладене відео та карта. */
+import { calm, startReveal } from './lib/motion.js';
+
 const root = document.documentElement;
 
 /* ---------- Темна тема ---------- */
@@ -35,20 +37,19 @@ document.addEventListener('keydown', (event) => {
 });
 
 /* ---------- Поява блоків під час прокручування ---------- */
-// Клас .reveal ховає блок лише в CSS, тому без спостерігача одразу показуємо все
-const revealItems = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
-  }, { rootMargin: '0px 0px -40px 0px' });
-  revealItems.forEach((item) => observer.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add('is-visible'));
-}
+// У списках [data-stagger] картки з'являються по черзі
+document.querySelectorAll('[data-stagger] > *').forEach((item) => item.classList.add('reveal'));
+startReveal(document.querySelectorAll('.reveal'));
+
+/* ---------- Кнопка «Вгору» для довгих сторінок ---------- */
+const toTop = document.getElementById('toTop');
+const syncToTop = () => toTop.classList.toggle('is-shown', window.scrollY > 700);
+window.addEventListener('scroll', syncToTop, { passive: true });
+syncToTop();
+toTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+  document.getElementById('main').focus({ preventScroll: true });
+});
 
 /* ---------- Відео й карта: сторонній сайт отримує запит лише після натискання ---------- */
 document.querySelectorAll('[data-embed]').forEach((box) => {

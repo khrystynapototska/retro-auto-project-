@@ -1,5 +1,6 @@
 /* Калькулятор: читає поля, передає їх у pricing.js і показує результат. */
 import { loadData } from './lib/data.js';
+import { countTo } from './lib/motion.js';
 import { calculate, formatMoney, orderFromQuery, orderToQuery } from './lib/pricing.js';
 
 const form = document.getElementById('calcForm');
@@ -56,6 +57,7 @@ function render(data) {
 
   if (!result.ok) {
     total.textContent = '—';
+    countTo(output('totalShown'), null, formatMoney);
     output('summary').textContent = 'Виправте виділені поля, щоб побачити вартість.';
     output('saved').textContent = '';
     output('lines').replaceChildren();
@@ -63,12 +65,8 @@ function render(data) {
     return;
   }
 
-  total.textContent = formatMoney(result.total);
-  if (previous !== total.textContent) {
-    total.classList.remove('total-bump');
-    void total.offsetWidth; // перезапуск анімації
-    total.classList.add('total-bump');
-  }
+  if (previous !== formatMoney(result.total)) total.textContent = formatMoney(result.total);
+  countTo(output('totalShown'), result.total, formatMoney);
   output('summary').textContent = `${result.car.name}, годин: ${result.hours}`;
   output('saved').textContent = result.saved > 0 ? `Ваша знижка: ${formatMoney(result.saved)} (до збору)` : '';
   output('lines').replaceChildren(...result.lines.map(line));

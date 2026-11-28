@@ -88,6 +88,56 @@
       }
     },
     {
+      "id": "etype",
+      "name": "Jaguar E-Type Roadster",
+      "year": 1969,
+      "body": "cabriolet",
+      "bodyName": "кабріолет",
+      "seats": 2,
+      "luggage": 1,
+      "gearbox": "МКП",
+      "rate": 4500,
+      "tags": [
+        "photo",
+        "wedding"
+      ],
+      "image": "car-etype",
+      "alt": "Бордовий родстер Jaguar E-Type з відкритим верхом",
+      "short": "Двомісний британський родстер із довгим капотом.",
+      "details": "Місць два, тому з водієм поїде один пасажир. Відкритий верх залежить від погоди.",
+      "photo": {
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jaguar_E-Type_Roadster_(1969)_Classic-Gala_2021_1X7A0126.jpg"
+      }
+    },
+    {
+      "id": "vwbus",
+      "name": "Volkswagen T1 Samba",
+      "year": 1965,
+      "body": "minibus",
+      "bodyName": "мікроавтобус",
+      "seats": 9,
+      "luggage": 5,
+      "gearbox": "МКП",
+      "rate": 4000,
+      "tags": [
+        "wedding",
+        "photo"
+      ],
+      "image": "car-vwbus",
+      "alt": "Червоно-білий мікроавтобус Volkswagen T1 Samba на траві",
+      "short": "Мікроавтобус для друзів і свідків.",
+      "details": "Двоколірний кузов і багато вікон. Зручний, коли компанія хоче їхати разом.",
+      "photo": {
+        "author": "Andrew Bone from Weymouth, England",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:VW_T1_split_screen_Samba_Bus_(1965)_(27507129963).jpg"
+      }
+    },
+    {
       "id": "bel_air",
       "name": "Chevrolet Bel Air",
       "year": 1957,
@@ -138,6 +188,56 @@
       }
     },
     {
+      "id": "ds",
+      "name": "Citroën DS 21 Pallas",
+      "year": 1970,
+      "body": "sedan",
+      "bodyName": "седан",
+      "seats": 5,
+      "luggage": 3,
+      "gearbox": "МКП",
+      "rate": 3300,
+      "tags": [
+        "business",
+        "wedding"
+      ],
+      "image": "car-ds",
+      "alt": "Бежевий Citroën DS 21 Pallas з довгим пологим капотом",
+      "short": "Обтічний французький седан незвичної форми.",
+      "details": "Пологий капот і плавні лінії помітно вирізняють його серед інших машин.",
+      "photo": {
+        "author": "Charles from Port Chester, New York",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_DS_21_Pallas_(1970)_(52860235930).jpg"
+      }
+    },
+    {
+      "id": "porsche",
+      "name": "Porsche 356 B Coupé",
+      "year": 1963,
+      "body": "coupe",
+      "bodyName": "купе",
+      "seats": 4,
+      "luggage": 1,
+      "gearbox": "МКП",
+      "rate": 4100,
+      "tags": [
+        "photo",
+        "business"
+      ],
+      "image": "car-porsche",
+      "alt": "Сріблясте купе Porsche 356 B на виставці",
+      "short": "Компактне спортивне купе початку 1960-х.",
+      "details": "Округлий силует і сріблястий колір. Задні місця невеликі.",
+      "photo": {
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1963_Porsche_356_B_coupe_Classic-Gala_2025_DSC_1096.jpg"
+      }
+    },
+    {
       "id": "jaguar",
       "name": "Jaguar Mk 2",
       "year": 1962,
@@ -180,7 +280,7 @@
       "image": "car-chaika",
       "alt": "Чорний лімузин ГАЗ-13 «Чайка» на виставці",
       "short": "Семимісний представницький автомобіль.",
-      "details": "Найбільший салон в автопарку: зручно, коли разом їдуть гості чи свідки.",
+      "details": "Просторий салон: зручно, коли разом їдуть гості чи свідки.",
       "photo": {
         "author": "János Tamás",
         "license": "CC BY 2.0",
@@ -188,6 +288,56 @@
         "source": "https://commons.wikimedia.org/wiki/File:GAZ-13_Chaika_at_the_Oldtimer_Expo_2007.jpg"
       },
       "years": "1959–1981"
+    },
+    {
+      "id": "modela",
+      "name": "Ford Model A",
+      "year": 1930,
+      "body": "sedan",
+      "bodyName": "седан",
+      "seats": 5,
+      "luggage": 1,
+      "gearbox": "МКП",
+      "rate": 3500,
+      "tags": [
+        "photo",
+        "wedding"
+      ],
+      "image": "car-modela",
+      "alt": "Оливковий Ford Model A 1930 року з жовтими колесами",
+      "short": "Автомобіль у стилі 1930-х для тематичних подій.",
+      "details": "Підніжки, спицеві колеса та окремі крила. Добре пасує до вечірки в дусі тридцятих.",
+      "photo": {
+        "author": "SG2012",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ford_Model_A_Saloon_(1930)_-_20705211582.jpg"
+      }
+    },
+    {
+      "id": "traction",
+      "name": "Citroën Traction Avant 11CV",
+      "year": 1953,
+      "body": "sedan",
+      "bodyName": "седан",
+      "seats": 5,
+      "luggage": 2,
+      "gearbox": "МКП",
+      "rate": 3000,
+      "tags": [
+        "photo",
+        "business"
+      ],
+      "image": "car-traction",
+      "alt": "Чорний Citroën Traction Avant 11CV на дорозі",
+      "short": "Французька класика з кінематографічним силуетом.",
+      "details": "Чорний кузов і шеврони на решітці радіатора. Вдалий вибір для чорно-білої фотосесії.",
+      "photo": {
+        "author": "Mr.choppers",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1953_Citro%C3%ABn_Traction_Avant_11CV_L%C3%A9g%C3%A8re_in_black,_front_right.jpg"
+      }
     },
     {
       "id": "gaz21",
@@ -256,13 +406,62 @@
       "image": "car-beetle",
       "alt": "Бежевий Volkswagen Beetle 1967 року на виставці",
       "short": "Впізнаваний «Жук» для легких і веселих кадрів.",
-      "details": "Найдоступніший тариф у парку. Багажник невеликий.",
+      "details": "Знайомий округлий силует. Багажник невеликий.",
       "photo": {
         "author": "Thomas's Pics",
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "source": "https://commons.wikimedia.org/wiki/File:1967_VW_Beetle_(8207335760).jpg"
       }
+    },
+    {
+      "id": "fiat500",
+      "name": "Fiat 500",
+      "year": 1970,
+      "body": "compact",
+      "bodyName": "сітікар",
+      "seats": 4,
+      "luggage": 1,
+      "gearbox": "МКП",
+      "rate": 1700,
+      "tags": [
+        "photo"
+      ],
+      "image": "car-fiat500",
+      "alt": "Блакитний Fiat 500 біля зеленої живоплотної стіни",
+      "short": "Маленький італійський автомобіль для милих кадрів.",
+      "details": "Салон тісний, зате в кадрі машина виглядає дуже затишно.",
+      "photo": {
+        "author": "Niels de Wit from Lunteren, The Netherlands",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1970_Fiat_500_(14448763696).jpg"
+      }
+    },
+    {
+      "id": "zaz",
+      "name": "ЗАЗ-965А «Запорожець»",
+      "year": 1965,
+      "body": "compact",
+      "bodyName": "компактний седан",
+      "seats": 4,
+      "luggage": 1,
+      "gearbox": "МКП",
+      "rate": 1500,
+      "tags": [
+        "photo"
+      ],
+      "image": "car-zaz",
+      "alt": "Яскраво-зелений ЗАЗ-965А «Запорожець» на траві",
+      "short": "Український «горбатий» з яскравим характером.",
+      "details": "Найдоступніший тариф у парку. Підходить для веселих тематичних зйомок.",
+      "photo": {
+        "author": "Novoklimov",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:ZAZ-965_in_Ukraine_02.jpg"
+      },
+      "years": "1962–1969"
     }
   ],
   "packages": [

@@ -1,4 +1,6 @@
 /* Автопарк: фільтр, сортування, обрані авто, слайдер Swiper і галерея Fancybox. */
+import { animateLayout, pop } from './lib/motion.js';
+
 const SWIPER = 'https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min';
 const FANCYBOX = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox';
 const STORAGE_KEY = 'retro-favorites';
@@ -29,7 +31,7 @@ const COMPARE = {
   year: (a, b) => a.dataset.year - b.dataset.year,
 };
 
-function render() {
+function update() {
   catalog.append(...[...cards].sort(COMPARE[sortSelect.value]));
   let shown = 0;
   for (const card of cards) {
@@ -43,6 +45,9 @@ function render() {
   else if (activeFilter === 'favorites') count.textContent = 'Обраних авто ще немає. Натисніть «В обране» на картці.';
   else count.textContent = 'За цим фільтром авто немає.';
 }
+
+/** Той самий перерахунок, але картки плавно переїжджають на нові місця. */
+const render = () => animateLayout(cards, update);
 
 filterButtons.forEach((button) => button.addEventListener('click', () => {
   activeFilter = button.dataset.filter;
@@ -61,6 +66,7 @@ catalog.querySelectorAll('[data-favorite]').forEach((button) => {
     if (!favorites.delete(id)) favorites.add(id);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites])); } catch { /* без сховища вибір діє до перезавантаження */ }
     paint();
+    pop(button);
     if (activeFilter === 'favorites') render();
   });
   paint();
@@ -68,7 +74,7 @@ catalog.querySelectorAll('[data-favorite]').forEach((button) => {
 });
 
 document.getElementById('catalogControls').classList.remove('invisible');
-render();
+update();
 
 /* ---------- Сторонні бібліотеки: сторінка працює й без них ---------- */
 function loadStyle(href) {
@@ -104,7 +110,7 @@ async function startSlider() {
     navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
     keyboard: { enabled: true, onlyInViewport: true },
     a11y: { enabled: true, paginationBulletMessage: 'Перейти до фото {{index}}' },
-    breakpoints: { 640: { slidesPerView: 2, spaceBetween: 20 }, 1024: { slidesPerView: 3, spaceBetween: 24 } },
+    breakpoints: { 640: { slidesPerView: 2, spaceBetween: 20 }, 1024: { slidesPerView: 3, spaceBetween: 24 }, 1536: { slidesPerView: 4, spaceBetween: 24 }, 2200: { slidesPerView: 5, spaceBetween: 24 } },
   });
   if (calm) return;
   const pause = document.getElementById('sliderPause');
