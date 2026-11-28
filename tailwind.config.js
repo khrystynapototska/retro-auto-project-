@@ -1,6 +1,6 @@
 /** Кольори задано CSS-змінними (src/styles.css), тому темна тема не потребує dark: на кожному елементі. */
 const token = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
-const names = ['bg', 'surface', 'soft', 'ink', 'muted', 'line', 'control', 'brand', 'btn', 'btn-ink', 'accent', 'green', 'danger', 'night', 'cream'];
+const names = ['bg', 'surface', 'soft', 'ink', 'muted', 'line', 'control', 'brand', 'btn', 'btn-ink', 'accent', 'green', 'danger', 'night'];
 
 export default {
   darkMode: 'class',

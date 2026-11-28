@@ -2,25 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Палітра з дизайн-системи проєкту (ЛР 4). Темна тема змінює лише значення змінних. */
+/* Палітра: темно-синій і зелений з дизайн-системи (ЛР 4), жовтий замінено на теракотовий. Темна тема змінює лише значення змінних. */
 @layer base {
   :root {
     color-scheme: light;
-    --c-bg: 247 245 232;
+    --c-bg: 246 248 251;
     --c-surface: 255 255 255;
-    --c-soft: 255 253 208;
+    --c-soft: 233 239 248;
     --c-ink: 26 26 26;
     --c-muted: 86 86 86;
-    --c-line: 216 212 192;
-    --c-control: 107 102 88;
+    --c-line: 213 221 233;
+    --c-control: 96 108 126;
     --c-brand: 0 33 71;
     --c-btn: 0 33 71;
     --c-btn-ink: 255 255 255;
-    --c-accent: 201 162 39;
+    --c-accent: 176 70 46;
     --c-green: 15 76 58;
     --c-danger: 168 32 26;
     --c-night: 0 33 71;
-    --c-cream: 255 253 208;
   }
   :root.dark {
     color-scheme: dark;
@@ -31,12 +30,13 @@
     --c-muted: 168 180 198;
     --c-line: 44 60 88;
     --c-control: 118 135 164;
-    --c-brand: 253 230 150;
-    --c-btn: 201 162 39;
-    --c-btn-ink: 12 18 30;
+    --c-brand: 214 230 255;
+    --c-btn: 176 70 46;
+    --c-btn-ink: 255 255 255;
     --c-green: 126 214 178;
     --c-danger: 255 158 150;
     --c-night: 4 21 45;
+    --c-accent: 224 122 95;
   }
   html { scroll-padding-top: 6rem; }
   /* Майже всі розміри задано в rem, тому на великих екранах сайт пропорційно більшає */
@@ -59,16 +59,17 @@
   .kicker { @apply text-sm font-semibold uppercase tracking-[0.12em] text-green; }
   .lead { @apply max-w-2xl text-lg text-muted; }
 
-  .btn-primary, .btn-outline, .btn-gold { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-transparent px-6 py-2 text-center text-base font-semibold transition; }
+  .btn-primary, .btn-outline, .btn-accent { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-transparent px-6 py-2 text-center text-base font-semibold transition; }
   .btn-primary { @apply bg-btn text-btn-ink hover:shadow-raised; }
   .btn-outline { @apply border-brand text-brand hover:bg-brand/10; }
-  .btn-gold { @apply bg-accent text-[#14100a] hover:shadow-raised; }
-  .btn-primary:hover, .btn-outline:hover, .btn-gold:hover { transform: translateY(-1px); }
+  .btn-accent { @apply bg-[#b0462e] text-white hover:shadow-raised; }
+  .btn-primary:hover, .btn-outline:hover, .btn-accent:hover { transform: translateY(-1px); }
 
   .icon-btn { @apply inline-flex h-12 w-12 items-center justify-center rounded-lg border border-line text-brand hover:bg-soft; }
   .icon-sun, .logo-dark { display: none; }
   .dark .icon-sun, .dark .logo-dark { display: block; }
   .dark .icon-moon, .dark .logo-light { display: none; }
+  .logo-dark { filter: brightness(0) invert(1); } /* білий знак на темному тлі */
   .nav-link { @apply flex min-h-12 items-center border-b-2 border-transparent text-sm font-medium hover:border-accent; }
   .nav-link[aria-current='page'] { @apply border-accent font-semibold text-brand; }
 
@@ -101,6 +102,32 @@
   .embed { @apply relative flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-6 text-center; }
   .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+  /* Вибір авто: таблиця з фото (public/js/lib/car-picker.js) */
+  .picker { @apply relative; }
+  .picker-button { @apply flex cursor-pointer items-center gap-3 py-1 text-left; }
+  .picker-button-name { @apply min-w-0 flex-1 font-semibold; }
+  .picker-button-rate { @apply hidden whitespace-nowrap text-sm text-muted sm:block; }
+  .picker-arrow { @apply mr-1 h-2.5 w-2.5 shrink-0 border-b-2 border-r-2 border-current transition-transform; transform: translateY(-2px) rotate(45deg); }
+  .picker-button[aria-expanded='true'] .picker-arrow { transform: translateY(2px) rotate(225deg); }
+  .picker-panel { @apply absolute left-0 top-full z-30 mt-2 grid w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-raised lg:w-[min(60rem,calc(100vw-6rem))] lg:grid-cols-[1fr_20rem]; }
+  .picker-panel { scroll-margin-bottom: 1rem; } /* запас на анімацію появи */
+  .picker-list { @apply relative max-h-[min(26rem,60vh)] overflow-y-auto overscroll-contain; }
+  .picker-row { @apply grid grid-cols-[3.5rem_1fr_auto] items-center gap-2 px-2 sm:grid-cols-[4rem_1fr_6rem_3rem_6.5rem] sm:gap-3 sm:px-3; }
+  .picker-head { @apply whitespace-nowrap border-b border-line bg-soft py-2 text-xs font-semibold uppercase text-green sm:tracking-wider; overflow: hidden; }
+  .picker-list, .picker-head { scrollbar-gutter: stable; }
+  .picker-option { @apply cursor-pointer border-b border-l-4 border-line border-l-transparent py-2 pl-2 text-sm; }
+  .picker-option:last-child { border-bottom-width: 0; }
+  .picker-option[aria-selected='true'] { @apply bg-soft; }
+  .picker-option[aria-selected='true'] .picker-name::after { content: ' ✓'; @apply text-green; }
+  .picker-option.is-active { @apply border-l-accent bg-brand/10; }
+  .picker-thumb { @apply h-11 w-14 shrink-0 rounded-md object-cover sm:h-12 sm:w-16; }
+  .picker-name { @apply block font-semibold text-brand; }
+  .picker-sub { @apply block text-xs text-muted; }
+  .picker-extra { @apply hidden sm:block; }
+  .picker-rate { @apply whitespace-nowrap text-right font-semibold; }
+  .picker-preview { @apply hidden border-l border-line lg:block; }
+  .picker-preview-image { @apply aspect-[4/3] w-full object-cover; }
+
   .modal { @apply w-[min(32rem,calc(100%-2rem))] rounded-2xl border border-line bg-surface p-6 text-ink shadow-raised; }
   .modal::backdrop { background: rgb(2 8 20 / 0.65); }
 }
@@ -132,7 +159,7 @@
 .swiper-pagination-bullet-active::before { background: rgb(var(--c-accent)); }
 
 /* Кнопка «Вгору» */
-.to-top { @apply fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-btn text-btn-ink shadow-raised; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity 0.25s, transform 0.25s, visibility 0.25s; }
+.to-top { @apply border-2 border-white/60 fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-btn text-btn-ink shadow-raised; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity 0.25s, transform 0.25s, visibility 0.25s; }
 .to-top.is-shown { visibility: visible; opacity: 1; transform: none; }
 
 /* Смуга прочитаного: працює без JavaScript там, де браузер уміє animation-timeline */
@@ -144,6 +171,8 @@
 
 /* Анімації вмикаються лише тим, хто не просив зменшити рух */
 @media (prefers-reduced-motion: no-preference) {
+  .picker-panel { animation: drop-in 0.22s ease-out both; }
+  .picker-option { transition: background-color 0.15s, border-color 0.15s; }
   .modal[open] { animation: dialog-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .modal[open]::backdrop { animation: fade-in 0.3s both; }
   .faq[open] p, .car-card details[open] p { animation: drop-in 0.3s ease-out both; }

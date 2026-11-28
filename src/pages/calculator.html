@@ -53,18 +53,18 @@
       </form>
 
       <section class="on-night rounded-2xl bg-night p-6 text-white shadow-raised lg:sticky lg:top-24" aria-labelledby="resultTitle">
-        <h2 id="resultTitle" class="font-heading text-2xl font-bold text-cream">Ваш розрахунок</h2>
+        <h2 id="resultTitle" class="font-heading text-2xl font-bold text-white">Ваш розрахунок</h2>
         <p id="summary" class="mt-2 text-white/80">Заповніть поля, щоб побачити вартість.</p>
         <p class="mt-4">
-          <span id="totalShown" class="block text-4xl font-bold tabular-nums text-cream" aria-hidden="true">—</span>
+          <span id="totalShown" class="block text-4xl font-bold tabular-nums text-white" aria-hidden="true">—</span>
           <!-- Екранний диктор чує лише кінцеву суму, а не проміжні числа анімації -->
           <output id="total" class="sr-only" for="car hours km driver decor promo">—</output>
         </p>
         <p id="saved" class="mt-1 text-emerald-300"></p>
         <ul id="lines" class="mt-4 divide-y divide-white/15"></ul>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a id="bookLink" class="btn-gold" href="contacts.html#booking">Забронювати з цим розрахунком</a>
-          <button type="button" id="copyLink" class="btn-gold !border-white/60 !bg-transparent !text-white">Копіювати посилання</button>
+          <a id="bookLink" class="btn-accent" href="contacts.html#booking">Забронювати з цим розрахунком</a>
+          <button type="button" id="copyLink" class="btn-accent !border-white/60 !bg-transparent !text-white">Копіювати посилання</button>
         </div>
         <p id="copyStatus" class="mt-2 text-sm text-white/80" role="status"></p>
         <p class="mt-4 text-sm text-white/70">Розрахунок орієнтовний, сервісний збір {{serviceFee}}&nbsp;% уже в сумі. Тарифи демонстраційні.</p>
