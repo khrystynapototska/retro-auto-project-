@@ -70,8 +70,12 @@
   .dark .icon-sun, .dark .logo-dark { display: block; }
   .dark .icon-moon, .dark .logo-light { display: none; }
   .logo-dark { filter: brightness(0) invert(1); } /* білий знак на темному тлі */
-  .nav-link { @apply flex min-h-12 items-center border-b-2 border-transparent text-sm font-medium hover:border-accent; }
-  .nav-link[aria-current='page'] { @apply border-accent font-semibold text-brand; }
+  .nav-link { @apply relative flex min-h-12 items-center text-sm font-medium; }
+  /* Лінія під пунктом меню: окремий псевдоелемент, щоб її можна було анімувати */
+  .nav-link::after { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; border-radius: 3px; background: rgb(var(--c-accent)); transform: scaleX(0); transform-origin: left; }
+  .nav-link:hover::after { transform: scaleX(1); opacity: 0.45; }
+  .nav-link[aria-current='page'] { @apply font-semibold text-brand; }
+  .nav-link[aria-current='page']::after { transform: scaleX(1); opacity: 1; }
 
   .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
   .car-card { @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition; }
@@ -128,6 +132,19 @@
   .picker-preview { @apply hidden border-l border-line lg:block; }
   .picker-preview-image { @apply aspect-[4/3] w-full object-cover; }
 
+  /* Підвал */
+  .site-footer { @apply relative bg-night text-white; }
+  .site-footer::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, rgb(var(--c-accent)), #e07a5f 50%, rgb(var(--c-accent))); }
+  .footer-logo { filter: brightness(0) invert(1); }
+  .footer-title { @apply text-sm font-semibold uppercase tracking-[0.16em] text-white; }
+  .footer-link { @apply inline-flex min-h-10 items-center gap-2 text-white/75 hover:text-white; }
+  .footer-link::before { content: ''; width: 0; height: 2px; margin-right: -0.5rem; background: #e07a5f; }
+  .footer-link:hover::before, .footer-link:focus-visible::before, .footer-link[aria-current='page']::before { width: 1rem; margin-right: 0; }
+  .footer-link[aria-current='page'] { @apply font-semibold text-white; }
+  .footer-contact { @apply flex min-h-11 items-center gap-3 text-white/80 hover:text-white; }
+  .footer-icon { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5; }
+  .footer-contact:hover .footer-icon { @apply border-transparent bg-[#b0462e]; }
+
   .modal { @apply w-[min(32rem,calc(100%-2rem))] rounded-2xl border border-line bg-surface p-6 text-ink shadow-raised; }
   .modal::backdrop { background: rgb(2 8 20 / 0.65); }
 }
@@ -169,8 +186,29 @@
 }
 @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/*
+ * Переходи між сторінками (View Transitions) без JavaScript; вмикаються правилом @view-transition
+ * у <head> (src/layout.html): із зовнішнього файлу браузер інколи не встигав його прочитати.
+ * Браузер фотографує стару й нову
+ * сторінку: елементи з однаковим view-transition-name він плавно переміщує зі старого місця на нове.
+ * Де це не підтримується, сторінки перемикаються як зазвичай.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  body > header { view-transition-name: site-header; }
+  .nav-link[aria-current='page']::after { view-transition-name: nav-line; }
+  ::view-transition-group(nav-line) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+  ::view-transition-old(root) { animation: page-out 0.18s ease-in both; }
+  ::view-transition-new(root) { animation: page-in 0.4s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .nav-link::after { transition: transform 0.25s ease, opacity 0.25s; }
+}
+@keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(24px); } }
+
 /* Анімації вмикаються лише тим, хто не просив зменшити рух */
 @media (prefers-reduced-motion: no-preference) {
+  .footer-link::before { transition: width 0.25s ease, margin 0.25s ease; }
+  .footer-icon { transition: background-color 0.2s, border-color 0.2s, transform 0.2s; }
+  .footer-contact:hover .footer-icon { transform: translateY(-2px); }
   .picker-panel { animation: drop-in 0.22s ease-out both; }
   .picker-option { transition: background-color 0.15s, border-color 0.15s; }
   .modal[open] { animation: dialog-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -191,6 +229,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
 @keyframes fade-in { from { opacity: 0; } }

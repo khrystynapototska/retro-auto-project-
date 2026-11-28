@@ -88,9 +88,9 @@ test('дані цілісні: пакети й теги посилаються �
   }
 });
 
-test('кожне авто має три розміри фото, автора, ліцензію та джерело', () => {
+test('кожне авто має чотири розміри фото, автора, ліцензію та джерело', () => {
   for (const car of data.cars) {
-    for (const suffix of ['', '-480', '-768']) {
+    for (const suffix of ['', '-240', '-480', '-768']) {
       assert.ok(existsSync(new URL(`../public/assets/images/${car.image}${suffix}.webp`, import.meta.url)), `${car.image}${suffix}`);
     }
   }

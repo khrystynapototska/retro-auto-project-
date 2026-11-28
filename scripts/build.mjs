@@ -94,8 +94,8 @@ function packageCard(pack) {
 const blocks = {
   carCount: String(data.cars.length),
   credits: [
-    creditCard('Головна: Mercedes-Benz 280 SL', 'hero-640.webp', data.heroPhoto),
-    ...data.cars.map((car) => creditCard(car.name, `${car.image}-480.webp`, car.photo)),
+    creditCard('Головна: Mercedes-Benz 280 SL', 'hero-240.webp', data.heroPhoto),
+    ...data.cars.map((car) => creditCard(car.name, `${car.image}-240.webp`, car.photo)),
   ].join('\n'),
   featured: data.cars.slice(0, 12).map((car, i) => carCard(car, i, false)).join('\n'),
   catalog: data.cars.map((car, i) => carCard(car, i, true)).join('\n'),
@@ -155,7 +155,7 @@ for (const file of pages) {
     preload: meta.preload ? `  ${meta.preload}\n` : '',
     scripts: (meta.scripts || []).map((name) => `  <script type="module" src="js/${name}.js"></script>\n`).join(''),
     nav: links('nav-link'),
-    footerNav: links('inline-flex min-h-10 items-center text-white/80 hover:underline'),
+    footerNav: links('footer-link'),
     content: fill(body, blocks),
     year: String(new Date().getFullYear()),
   }));

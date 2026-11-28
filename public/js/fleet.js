@@ -78,11 +78,15 @@ update();
 
 /* ---------- Сторонні бібліотеки: сторінка працює й без них ---------- */
 function loadStyle(href) {
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = href;
-  // Перед власними стилями, щоб наші правила залишалися головними
-  document.head.insertBefore(link, document.querySelector('link[href="assets/styles.css"]'));
+  return new Promise((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.onload = resolve;
+    link.onerror = () => reject(new Error(`Не завантажився ${href}`));
+    // Перед власними стилями, щоб наші правила залишалися головними
+    document.head.insertBefore(link, document.querySelector('link[href="assets/styles.css"]'));
+  });
 }
 
 function loadScript(src) {
@@ -96,8 +100,8 @@ function loadScript(src) {
 }
 
 async function startSlider() {
-  loadStyle(`${SWIPER}.css`);
-  await loadScript(`${SWIPER}.js`);
+  // Запуск без стилів бібліотеки на мить ламав слайдер і зсував усю сторінку
+  await Promise.all([loadStyle(`${SWIPER}.css`), loadScript(`${SWIPER}.js`)]);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const swiper = new window.Swiper('#fleetSwiper', {
     loop: true,
@@ -125,8 +129,7 @@ async function startSlider() {
 }
 
 async function startGallery() {
-  loadStyle(`${FANCYBOX}.css`);
-  await loadScript(`${FANCYBOX}.umd.js`);
+  await Promise.all([loadStyle(`${FANCYBOX}.css`), loadScript(`${FANCYBOX}.umd.js`)]);
   window.Fancybox.bind('[data-fancybox="catalog"]', { Hash: false, Thumbs: { type: 'classic' } });
 }
 

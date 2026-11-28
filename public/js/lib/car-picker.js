@@ -63,7 +63,7 @@ export function createCarPicker(select, cars) {
     option.dataset.id = car.id;
     option.setAttribute('role', 'option');
     const thumb = img('picker-thumb', 64, 48);
-    thumb.src = photo(car, '-480');
+    thumb.src = photo(car, '-240');
     const name = el('span', 'min-w-0');
     name.append(el('span', 'picker-name', car.name), el('span', 'picker-sub', car.bodyName));
     option.append(thumb, name, el('span', 'picker-extra', years(car)), el('span', 'picker-extra', String(car.seats)), el('span', 'picker-rate', formatMoney(car.rate)));
@@ -144,7 +144,7 @@ export function createCarPicker(select, cars) {
   function sync() {
     const index = selectedIndex();
     const car = cars[index];
-    buttonImage.src = photo(car, '-480');
+    buttonImage.src = photo(car, '-240');
     buttonName.textContent = car.name;
     buttonRate.textContent = `${formatMoney(car.rate)}/год`;
     button.setAttribute('aria-invalid', select.getAttribute('aria-invalid') ?? 'false');
