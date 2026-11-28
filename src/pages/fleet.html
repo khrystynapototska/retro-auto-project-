@@ -1,0 +1,48 @@
+<!--
+{
+  "title": "Автопарк ретро-автомобілів | Ретро Авто",
+  "description": "Каталог ретро-автомобілів у Львові: слайдер, фільтр за подією, сортування за ціною, обрані авто та збільшені фото.",
+  "scripts": ["fleet"]
+}
+-->
+<section class="section pb-6" aria-labelledby="fleetTitle">
+  <div class="wrap">
+    <p class="kicker">Каталог</p>
+    <h1 id="fleetTitle" class="h1 mt-2">Автопарк</h1>
+    <p class="lead mt-3">Гортайте слайдер або підберіть авто під свою подію. Фото в каталозі відкриваються у збільшеному вигляді.</p>
+    <section class="swiper fleet-swiper mt-8 overflow-hidden" id="fleetSwiper" aria-roledescription="слайдер" aria-label="Фото автопарку">
+      <div class="swiper-wrapper">
+{{slides}}
+      </div>
+      <div class="slider-ui swiper-pagination"></div>
+      <button type="button" class="slider-ui swiper-button-prev" aria-label="Попереднє фото"></button>
+      <button type="button" class="slider-ui swiper-button-next" aria-label="Наступне фото"></button>
+    </section>
+    <button type="button" id="sliderPause" class="chip invisible mt-3" aria-pressed="false">Зупинити автопрокрутку</button>
+  </div>
+</section>
+
+<section class="section pt-6" aria-labelledby="catalogTitle">
+  <div class="wrap">
+    <h2 id="catalogTitle" class="h2">Підібрати авто</h2>
+    <div id="catalogControls" class="invisible mt-6 flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Фільтр за подією">
+{{filters}}
+        <button type="button" class="chip" data-filter="favorites" aria-pressed="false"><span aria-hidden="true">♥&nbsp;</span>Обрані</button>
+      </div>
+      <div>
+        <label class="label" for="sort">Сортування</label>
+        <select class="field" id="sort">
+          <option value="order">Як у каталозі</option>
+          <option value="price-up">Спочатку дешевші</option>
+          <option value="price-down">Спочатку дорожчі</option>
+          <option value="year">Спочатку старші</option>
+        </select>
+      </div>
+    </div>
+    <p id="resultCount" class="mt-4 text-sm text-muted" role="status"></p>
+    <div id="catalog" class="mt-4 grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-4">
+{{catalog}}
+    </div>
+  </div>
+</section>

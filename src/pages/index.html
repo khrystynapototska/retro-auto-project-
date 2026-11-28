@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "Оренда ретро авто у Львові | Ретро Авто",
+  "description": "Ретро-автомобілі для весіль, фотосесій і ділових подій у Львові. Оберіть авто та побачте орієнтовну ціну з усіма зборами.",
+  "preload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/hero.webp\" imagesrcset=\"assets/images/hero-640.webp 640w, assets/images/hero-960.webp 960w, assets/images/hero.webp 1344w\" imagesizes=\"(min-width: 1024px) 50vw, 100vw\" fetchpriority=\"high\">"
+}
+-->
+<section class="bg-soft" aria-labelledby="heroTitle">
+  <div class="wrap grid items-center gap-8 py-10 lg:grid-cols-2 lg:py-16">
+    <div class="hero-text">
+      <p class="kicker">Ретро авто · Львів</p>
+      <h1 id="heroTitle" class="h1 mt-3">Ретро авто для вашого особливого дня</h1>
+      <p class="lead mt-4">Весілля, фотосесія чи ділова подія: оберіть автомобіль і одразу побачте орієнтовну вартість з усіма зборами.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn-primary" href="fleet.html">Переглянути автопарк</a>
+        <a class="btn-outline" href="calculator.html">Розрахувати вартість</a>
+      </div>
+    </div>
+    <div class="overflow-hidden rounded-3xl shadow-raised">
+      <img class="hero-image aspect-[16/10] w-full object-cover" src="assets/images/hero.webp" srcset="assets/images/hero-640.webp 640w, assets/images/hero-960.webp 960w, assets/images/hero.webp 1344w" sizes="(min-width: 1024px) 50vw, 100vw" width="1344" height="768" alt="Червоний кабріолет Mercedes-Benz 280 SL на дорозі влітку" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="whyTitle">
+  <div class="wrap">
+    <h2 id="whyTitle" class="h2 reveal">Чому обирають нас</h2>
+    <ul class="mt-8 grid gap-6 md:grid-cols-3">
+      <li class="card reveal p-6">
+        <img class="h-14 w-14 rounded-xl bg-[#fffdd0] p-2" src="assets/icons/icon-price.png" alt="" width="56" height="56" loading="lazy">
+        <h3 class="h3 mt-4">Зрозуміла ціна</h3>
+        <p class="mt-2 text-muted">Калькулятор показує кожну позицію: оренду, водія, оформлення, знижки та збір.</p>
+      </li>
+      <li class="card reveal p-6">
+        <img class="h-14 w-14 rounded-xl bg-[#fffdd0] p-2" src="assets/icons/icon-insurance.png" alt="" width="56" height="56" loading="lazy">
+        <h3 class="h3 mt-4">Водій у кошторисі</h3>
+        <p class="mt-2 text-muted">Водія можна одразу додати до розрахунку й побачити, як це вплине на суму.</p>
+      </li>
+      <li class="card reveal p-6">
+        <img class="h-14 w-14 rounded-xl bg-[#fffdd0] p-2" src="assets/icons/icon-events.png" alt="" width="56" height="56" loading="lazy">
+        <h3 class="h3 mt-4">Для різних подій</h3>
+        <p class="mt-2 text-muted">Весільний кортеж, фотосесія, зустріч гостей чи ділова подія.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section bg-soft" aria-labelledby="featuredTitle">
+  <div class="wrap">
+    <div class="reveal flex flex-wrap items-end justify-between gap-3">
+      <h2 id="featuredTitle" class="h2">Популярні автомобілі</h2>
+      <a class="inline-flex min-h-12 items-center font-semibold text-brand underline underline-offset-4" href="fleet.html">Увесь автопарк</a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+{{featured}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="packagesTitle">
+  <div class="wrap">
+    <h2 id="packagesTitle" class="h2 reveal">Готові пакети</h2>
+    <p class="lead reveal mt-3">Суми пораховані тим самим калькулятором, тому на сайті вони не розходяться.</p>
+    <div class="reveal mt-8 grid gap-6 md:grid-cols-3">
+{{packages}}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-soft" aria-labelledby="reviewsTitle">
+  <div class="wrap">
+    <h2 id="reviewsTitle" class="h2 reveal">Відгуки клієнтів</h2>
+    <p class="reveal mt-3 text-muted">Тексти демонстраційні: вони показують, як виглядатиме блок.</p>
+    <div class="reveal mt-8 grid gap-6 md:grid-cols-3">
+{{reviews}}
+    </div>
+  </div>
+</section>
+
+<section class="on-night bg-night text-white" aria-labelledby="ctaTitle">
+  <div class="wrap section reveal text-center">
+    <h2 id="ctaTitle" class="font-heading text-3xl font-bold text-cream md:text-4xl">Обрали авто на свою дату?</h2>
+    <p class="mx-auto mt-3 max-w-xl text-white/80">Заповніть заявку: вкажіть дату, час і побажання щодо поїздки.</p>
+    <a class="btn-gold mt-6" href="contacts.html#booking">Залишити заявку</a>
+  </div>
+</section>

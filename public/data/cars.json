@@ -1,0 +1,341 @@
+{
+  "pricing": {
+    "kmRate": 25,
+    "driverPerHour": 500,
+    "decor": 1200,
+    "serviceFee": 0.05,
+    "longRentalFrom": 6,
+    "longRentalDiscount": 0.1,
+    "promoCode": "RETRO10",
+    "promoDiscount": 0.1,
+    "hoursMin": 2,
+    "hoursMax": 24,
+    "kmMax": 500
+  },
+  "cars": [
+    {
+      "id": "rolls",
+      "name": "Rolls-Royce Silver Cloud III",
+      "year": 1964,
+      "body": "sedan",
+      "bodyName": "седан",
+      "seats": 5,
+      "luggage": 3,
+      "gearbox": "АКП",
+      "rate": 4800,
+      "tags": [
+        "wedding",
+        "business"
+      ],
+      "image": "car-rolls",
+      "alt": "Бордово-золотистий Rolls-Royce Silver Cloud III на тлі зелені",
+      "short": "Британська класика для урочистого виїзду.",
+      "details": "Двоколірний кузов і висока решітка радіатора. Закритий салон зручний за будь-якої погоди.",
+      "photo": {
+        "author": "Lothar Spurzem",
+        "license": "CC BY-SA 2.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Silver_Cloud_III,_Bj._1964_(ret).jpg"
+      }
+    },
+    {
+      "id": "cabrio",
+      "name": "Cadillac Series 62",
+      "year": 1959,
+      "body": "cabriolet",
+      "bodyName": "кабріолет",
+      "seats": 6,
+      "luggage": 3,
+      "gearbox": "АКП",
+      "rate": 3900,
+      "tags": [
+        "wedding"
+      ],
+      "image": "car-cabrio",
+      "alt": "Білий кабріолет Cadillac Series 62, вигляд спереду",
+      "short": "Великий американський кабріолет для весільного кортежу.",
+      "details": "Широкий салон, багато хрому та впізнавані форми кінця 1950-х. Відкритий верх залежить від погоди.",
+      "photo": {
+        "author": "Cjp24",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cadillac_Series_62_Convertible,_1959_(1).jpg"
+      }
+    },
+    {
+      "id": "sl280",
+      "name": "Mercedes-Benz 280 SL",
+      "year": 1970,
+      "body": "cabriolet",
+      "bodyName": "кабріолет",
+      "seats": 2,
+      "luggage": 1,
+      "gearbox": "АКП",
+      "rate": 3200,
+      "tags": [
+        "wedding",
+        "photo"
+      ],
+      "image": "car-sl280",
+      "alt": "Сріблястий родстер Mercedes-Benz 280 SL із піднятим м’яким верхом",
+      "short": "Двомісна «Пагода» з виразним силуетом.",
+      "details": "Відкритий верх добре виглядає на фотографіях. Місць два, тому з водієм поїде один пасажир. Якщо прохолодно, візьміть теплий одяг або плед.",
+      "photo": {
+        "author": "Jeremy from Sydney, Australia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1970_Mercedes-Benz_280_SL_(W_113)_roadster_(22053769400).jpg"
+      }
+    },
+    {
+      "id": "bel_air",
+      "name": "Chevrolet Bel Air",
+      "year": 1957,
+      "body": "coupe",
+      "bodyName": "купе",
+      "seats": 4,
+      "luggage": 2,
+      "gearbox": "АКП",
+      "rate": 3600,
+      "tags": [
+        "photo",
+        "business"
+      ],
+      "image": "car-bel-air",
+      "alt": "Чорне купе Chevrolet Bel Air із білими боковинами шин",
+      "short": "Американська класика з хромом і «плавниками».",
+      "details": "Чорний кузов і хромовані деталі добре виглядають на фотосесіях та тематичних вечорах.",
+      "photo": {
+        "author": "MrWalkr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1957_Chevrolet_Bel_Air_Coupe.jpg"
+      }
+    },
+    {
+      "id": "mustang",
+      "name": "Ford Mustang Convertible",
+      "year": 1965,
+      "body": "cabriolet",
+      "bodyName": "кабріолет",
+      "seats": 4,
+      "luggage": 2,
+      "gearbox": "АКП",
+      "rate": 3300,
+      "tags": [
+        "photo",
+        "wedding"
+      ],
+      "image": "car-mustang",
+      "alt": "Білий Ford Mustang 1965 року з відкритим верхом і червоним салоном",
+      "short": "Спортивний кабріолет із червоним салоном.",
+      "details": "Білий кузов і червоний салон створюють яскравий кадр. Задні місця невеликі.",
+      "photo": {
+        "author": "Jeremy from Sydney, Australia",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1965_Ford_Mustang_Convertible_(29084002565).jpg"
+      }
+    },
+    {
+      "id": "jaguar",
+      "name": "Jaguar Mk 2",
+      "year": 1962,
+      "body": "sedan",
+      "bodyName": "седан",
+      "seats": 5,
+      "luggage": 2,
+      "gearbox": "МКП",
+      "rate": 3400,
+      "tags": [
+        "business",
+        "photo"
+      ],
+      "image": "car-jaguar",
+      "alt": "Темно-зелений седан Jaguar Mk 2 зі спицевими колесами",
+      "short": "Стриманий британський спортивний седан.",
+      "details": "Темно-зелений колір і спиці коліс пасують для ділової зустрічі чи зйомки у класичному стилі.",
+      "photo": {
+        "author": "Thomas's Pics",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jaguar_MK_2_Saloon_(10518044743).jpg"
+      },
+      "years": "1959–1967"
+    },
+    {
+      "id": "chaika",
+      "name": "ГАЗ-13 «Чайка»",
+      "year": 1965,
+      "body": "limousine",
+      "bodyName": "лімузин",
+      "seats": 7,
+      "luggage": 4,
+      "gearbox": "АКП",
+      "rate": 4200,
+      "tags": [
+        "wedding",
+        "business"
+      ],
+      "image": "car-chaika",
+      "alt": "Чорний лімузин ГАЗ-13 «Чайка» на виставці",
+      "short": "Семимісний представницький автомобіль.",
+      "details": "Найбільший салон в автопарку: зручно, коли разом їдуть гості чи свідки.",
+      "photo": {
+        "author": "János Tamás",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:GAZ-13_Chaika_at_the_Oldtimer_Expo_2007.jpg"
+      },
+      "years": "1959–1981"
+    },
+    {
+      "id": "gaz21",
+      "name": "ГАЗ-21 «Волга»",
+      "year": 1969,
+      "body": "sedan",
+      "bodyName": "седан",
+      "seats": 5,
+      "luggage": 3,
+      "gearbox": "МКП",
+      "rate": 2450,
+      "tags": [
+        "wedding",
+        "business"
+      ],
+      "image": "car-gaz21",
+      "alt": "Вишневий ГАЗ-21 «Волга» під деревом",
+      "short": "Місткий седан для ретро-зйомок і тематичних подій.",
+      "details": "Закритий кузов зручний за будь-якої погоди.",
+      "photo": {
+        "author": "Lothar Spurzem",
+        "license": "CC BY-SA 2.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Wolga_GAZ_21_C,_Bj._1969_(2015-07-04_r).JPG"
+      }
+    },
+    {
+      "id": "pobeda",
+      "name": "ГАЗ-М20 «Перемога»",
+      "year": 1955,
+      "body": "fastback",
+      "bodyName": "фастбек",
+      "seats": 5,
+      "luggage": 2,
+      "gearbox": "МКП",
+      "rate": 2300,
+      "tags": [
+        "photo",
+        "business"
+      ],
+      "image": "car-pobeda",
+      "alt": "Вишневий ГАЗ-М20 «Перемога» в музейній залі",
+      "short": "Округлий силует післявоєнної епохи.",
+      "details": "Незвичний покатий кузов добре працює у тематичних фотосесіях.",
+      "photo": {
+        "author": "Alexxx1979",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Moscow._Museum_of_The_Special_Purpose_Garage._GAZ-M20_Pobeda_P4111633_2600.jpg"
+      },
+      "years": "1946–1958"
+    },
+    {
+      "id": "beetle",
+      "name": "Volkswagen Beetle",
+      "year": 1967,
+      "body": "compact",
+      "bodyName": "дводверний седан",
+      "seats": 4,
+      "luggage": 1,
+      "gearbox": "МКП",
+      "rate": 1900,
+      "tags": [
+        "photo"
+      ],
+      "image": "car-beetle",
+      "alt": "Бежевий Volkswagen Beetle 1967 року на виставці",
+      "short": "Впізнаваний «Жук» для легких і веселих кадрів.",
+      "details": "Найдоступніший тариф у парку. Багажник невеликий.",
+      "photo": {
+        "author": "Thomas's Pics",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:1967_VW_Beetle_(8207335760).jpg"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "wedding",
+      "name": "Весільний виїзд",
+      "car": "cabrio",
+      "hours": 6,
+      "km": 0,
+      "driver": true,
+      "decor": true,
+      "text": "Великий кабріолет із водієм і святковим оформленням на 6 годин."
+    },
+    {
+      "id": "photo",
+      "name": "Фотопрогулянка",
+      "car": "bel_air",
+      "hours": 3,
+      "km": 0,
+      "driver": true,
+      "decor": false,
+      "text": "Три години з водієм для зйомки в місті."
+    },
+    {
+      "id": "business",
+      "name": "Ділова подія",
+      "car": "gaz21",
+      "hours": 4,
+      "km": 0,
+      "driver": true,
+      "decor": false,
+      "text": "Седан із водієм для зустрічі гостей."
+    }
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "label": "Усі"
+    },
+    {
+      "id": "wedding",
+      "label": "Весілля"
+    },
+    {
+      "id": "photo",
+      "label": "Фотосесія"
+    },
+    {
+      "id": "business",
+      "label": "Ділова подія"
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Олена К.",
+      "event": "Весілля",
+      "text": "Авто стало головною окрасою свята. Ціна збіглася з тією, що показав калькулятор."
+    },
+    {
+      "author": "Андрій М.",
+      "event": "Фотосесія",
+      "text": "Дуже фотогенічна машина, водій допоміг із локаціями. Рекомендую."
+    },
+    {
+      "author": "Марта Л.",
+      "event": "Ділова подія",
+      "text": "Приїхали вчасно, салон доглянутий. Гості запам'ятали."
+    }
+  ],
+  "heroPhoto": {
+    "author": "Ermell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_280_SL_Kulmbach-20220626-RM-145630.jpg"
+  }
+}

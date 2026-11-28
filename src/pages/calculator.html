@@ -1,0 +1,70 @@
+<!--
+{
+  "title": "Калькулятор вартості оренди | Ретро Авто",
+  "description": "Порахуйте оренду ретро-автомобіля: години, водій, оформлення, виїзд за місто, знижки, промокод і сервісний збір.",
+  "scripts": ["calculator"]
+}
+-->
+<section class="section" aria-labelledby="calcTitle">
+  <div class="wrap">
+    <p class="kicker">Вартість оренди</p>
+    <h1 id="calcTitle" class="h1 mt-2">Калькулятор</h1>
+    <p class="lead mt-3">Сума оновлюється під час введення. Оренда від {{longFrom}} годин дешевша на 10&nbsp;%.</p>
+    <noscript><p class="card mt-6 p-4">Для розрахунку увімкніть JavaScript.</p></noscript>
+    <p id="calcLoadError" class="card mt-6 p-4 text-danger" role="alert" hidden>Не вдалося завантажити тарифи. Перевірте з’єднання та оновіть сторінку.</p>
+
+    <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Готові пакети">
+{{packageButtons}}
+    </div>
+
+    <div class="mt-6 grid items-start gap-8 lg:grid-cols-2">
+      <!-- Результат оновлюється під час введення, тому кнопка «надіслати» не потрібна -->
+      <!-- [html-validate-disable-next wcag/h32] -->
+      <form id="calcForm" class="card grid gap-5 p-6" novalidate>
+        <div>
+          <label class="label" for="car">Автомобіль</label>
+          <select class="field" id="car" name="car" aria-describedby="carError">
+{{carOptions}}
+          </select>
+          <p class="err" id="carError"></p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="label" for="hours">Тривалість, годин</label>
+            <input class="field" id="hours" name="hours" type="text" inputmode="numeric" value="{{hoursMin}}" autocomplete="off" aria-describedby="hoursHint hoursError">
+            <p class="hint" id="hoursHint">Від {{hoursMin}} до {{hoursMax}}.</p>
+            <p class="err" id="hoursError"></p>
+          </div>
+          <div>
+            <label class="label" for="km">За містом, км</label>
+            <input class="field" id="km" name="km" type="text" inputmode="numeric" value="0" autocomplete="off" aria-describedby="kmHint kmError">
+            <p class="hint" id="kmHint">До {{kmMax}} км, {{kmRate}} за кілометр.</p>
+            <p class="err" id="kmError"></p>
+          </div>
+        </div>
+        <label class="check-row"><input type="checkbox" id="driver" name="driver"><span>Водій, {{driverRate}} за годину</span></label>
+        <label class="check-row"><input type="checkbox" id="decor" name="decor"><span>Святкове оформлення, {{decorPrice}}</span></label>
+        <div>
+          <label class="label" for="promo">Промокод</label>
+          <input class="field uppercase" id="promo" name="promo" type="text" maxlength="20" autocomplete="off" aria-describedby="promoMessage">
+          <p class="hint" id="promoMessage">Навчальний приклад: RETRO10.</p>
+        </div>
+        <button type="reset" class="btn-outline">Скинути</button>
+      </form>
+
+      <section class="on-night rounded-2xl bg-night p-6 text-white shadow-raised lg:sticky lg:top-24" aria-labelledby="resultTitle">
+        <h2 id="resultTitle" class="font-heading text-2xl font-bold text-cream">Ваш розрахунок</h2>
+        <p id="summary" class="mt-2 text-white/80">Заповніть поля, щоб побачити вартість.</p>
+        <p class="mt-4"><output id="total" class="block text-4xl font-bold text-cream" for="car hours km driver decor promo">—</output></p>
+        <p id="saved" class="mt-1 text-emerald-300"></p>
+        <ul id="lines" class="mt-4 divide-y divide-white/15"></ul>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a id="bookLink" class="btn-gold" href="contacts.html#booking">Забронювати з цим розрахунком</a>
+          <button type="button" id="copyLink" class="btn-gold !border-white/60 !bg-transparent !text-white">Копіювати посилання</button>
+        </div>
+        <p id="copyStatus" class="mt-2 text-sm text-white/80" role="status"></p>
+        <p class="mt-4 text-sm text-white/70">Розрахунок орієнтовний, сервісний збір {{serviceFee}}&nbsp;% уже в сумі. Тарифи демонстраційні.</p>
+      </section>
+    </div>
+  </div>
+</section>

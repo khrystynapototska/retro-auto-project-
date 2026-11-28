@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Палітра з дизайн-системи проєкту (ЛР 4). Темна тема змінює лише значення змінних. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --c-bg: 247 245 232;
+    --c-surface: 255 255 255;
+    --c-soft: 255 253 208;
+    --c-ink: 26 26 26;
+    --c-muted: 86 86 86;
+    --c-line: 216 212 192;
+    --c-control: 107 102 88;
+    --c-brand: 0 33 71;
+    --c-btn: 0 33 71;
+    --c-btn-ink: 255 255 255;
+    --c-accent: 201 162 39;
+    --c-green: 15 76 58;
+    --c-danger: 168 32 26;
+    --c-night: 0 33 71;
+    --c-cream: 255 253 208;
+  }
+  :root.dark {
+    color-scheme: dark;
+    --c-bg: 8 15 28;
+    --c-surface: 16 26 45;
+    --c-soft: 21 33 56;
+    --c-ink: 238 240 244;
+    --c-muted: 168 180 198;
+    --c-line: 44 60 88;
+    --c-control: 118 135 164;
+    --c-brand: 253 230 150;
+    --c-btn: 201 162 39;
+    --c-btn-ink: 12 18 30;
+    --c-green: 126 214 178;
+    --c-danger: 255 158 150;
+    --c-night: 4 21 45;
+  }
+  html { scroll-padding-top: 6rem; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  .dark :focus-visible, .on-night :focus-visible { outline-color: #93c5fd; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-container px-4 md:px-8; }
+  .section { @apply py-14 md:py-20; }
+  .h1 { @apply font-heading text-4xl font-bold leading-tight text-brand md:text-5xl; text-wrap: balance; }
+  .h2 { @apply font-heading text-3xl font-bold text-brand md:text-4xl; text-wrap: balance; }
+  .h3 { @apply font-heading text-xl font-bold text-brand; }
+  .kicker { @apply text-sm font-semibold uppercase tracking-[0.12em] text-green; }
+  .lead { @apply max-w-2xl text-lg text-muted; }
+
+  .btn-primary, .btn-outline, .btn-gold { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-transparent px-6 py-2 text-center text-base font-semibold transition; }
+  .btn-primary { @apply bg-btn text-btn-ink hover:shadow-raised; }
+  .btn-outline { @apply border-brand text-brand hover:bg-brand/10; }
+  .btn-gold { @apply bg-accent text-[#14100a] hover:shadow-raised; }
+  .btn-primary:hover, .btn-outline:hover, .btn-gold:hover { transform: translateY(-1px); }
+
+  .icon-btn { @apply inline-flex h-12 w-12 items-center justify-center rounded-lg border border-line text-brand hover:bg-soft; }
+  .icon-sun, .logo-dark { display: none; }
+  .dark .icon-sun, .dark .logo-dark { display: block; }
+  .dark .icon-moon, .dark .logo-light { display: none; }
+  .nav-link { @apply flex min-h-12 items-center border-b-2 border-transparent text-sm font-medium hover:border-accent; }
+  .nav-link[aria-current='page'] { @apply border-accent font-semibold text-brand; }
+
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .car-card { @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition; }
+  .car-card:hover { @apply shadow-raised; transform: translateY(-4px); }
+  .car-card img { @apply aspect-[4/3] w-full object-cover transition duration-500; }
+  .car-card:hover img { transform: scale(1.04); }
+
+  .chip { @apply inline-flex min-h-12 items-center justify-center rounded-full border-2 border-brand px-5 text-sm font-semibold text-brand hover:bg-brand/10; }
+  .chip[aria-pressed='true'] { @apply bg-btn text-btn-ink; border-color: transparent; }
+
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .field { @apply block min-h-12 w-full rounded-lg border-2 border-control bg-surface px-3 py-2 text-base text-ink; }
+  .field[aria-invalid='true'] { @apply border-danger; }
+  .field[data-valid='true'] { @apply border-green; }
+  .err { @apply mt-1 text-sm text-danger; }
+  .err:empty { display: none; }
+  .hint { @apply mt-1 text-sm text-muted; }
+  .check-row { @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2; }
+  .check-row input { @apply h-5 w-5 shrink-0; accent-color: rgb(var(--c-btn)); }
+
+  .faq { @apply rounded-2xl border border-line bg-surface px-5 shadow-card; }
+  .faq summary { @apply flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 font-semibold; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; @apply text-2xl text-brand transition; }
+  .faq[open] summary::after { transform: rotate(45deg); }
+  .faq p { @apply pb-4 text-muted; }
+
+  .embed { @apply relative flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-6 text-center; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .modal { @apply w-[min(32rem,calc(100%-2rem))] rounded-2xl border border-line bg-surface p-6 text-ink shadow-raised; }
+  .modal::backdrop { background: rgb(2 8 20 / 0.65); }
+}
+
+/* Слайдер. До запуску Swiper (або без нього) це стрічка з тими самими розмірами, тому макет не стрибає. */
+.fleet-swiper { padding-bottom: 2.5rem; }
+.fleet-swiper:not(.swiper-initialized) .swiper-wrapper { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.fleet-swiper:not(.swiper-initialized) .swiper-slide { flex: 0 0 100%; scroll-snap-align: start; }
+@media (min-width: 640px) {
+  .fleet-swiper:not(.swiper-initialized) .swiper-wrapper { gap: 20px; }
+  .fleet-swiper:not(.swiper-initialized) .swiper-slide { flex-basis: calc((100% - 20px) / 2); }
+}
+@media (min-width: 1024px) {
+  .fleet-swiper:not(.swiper-initialized) .swiper-wrapper { gap: 24px; }
+  .fleet-swiper:not(.swiper-initialized) .swiper-slide { flex-basis: calc((100% - 48px) / 3); }
+}
+.fleet-swiper:not(.swiper-initialized) .slider-ui { display: none; }
+.swiper-button-next, .swiper-button-prev { width: 48px !important; height: 48px !important; border-radius: 9999px; background: rgb(15 23 42 / 0.7); color: #fff !important; }
+.swiper-button-next::after, .swiper-button-prev::after { font-size: 18px !important; font-weight: 700; }
+.swiper-button-next svg, .swiper-button-prev svg { width: 14px !important; height: 22px !important; }
+.swiper-pagination-bullet { position: relative; width: 24px !important; height: 24px !important; margin: 0 !important; background: transparent !important; opacity: 1 !important; }
+.swiper-pagination-bullet::before { content: ''; position: absolute; inset: 7px; border-radius: 9999px; background: rgb(var(--c-control)); }
+.swiper-pagination-bullet-active::before { background: rgb(var(--c-accent)); }
+
+/* Анімації вмикаються лише тим, хто не просив зменшити рух */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .hero-image { animation: hero-zoom 1.6s ease-out both; }
+  .hero-text > * { animation: rise 0.7s ease-out both; }
+  .hero-text > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-text > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+  .total-bump { animation: bump 0.3s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+@keyframes bump { 50% { transform: scale(1.05); } }

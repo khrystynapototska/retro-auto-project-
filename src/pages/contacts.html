@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Бронювання та контакти | Ретро Авто",
+  "description": "Заявка на оренду ретро-автомобіля у Львові: дата, час і контакти. Телефон, пошта, адреса, карта та поточна погода.",
+  "scripts": ["booking", "contacts"]
+}
+-->
+<section class="section" aria-labelledby="contactsTitle">
+  <div class="wrap">
+    <p class="kicker">Заявка</p>
+    <h1 id="contactsTitle" class="h1 mt-2">Бронювання та контакти</h1>
+    <p class="lead mt-3">Поля із зірочкою обов’язкові. Це навчальний прототип: заявка перевіряється у браузері й нікуди не надсилається.</p>
+    <noscript><p class="card mt-6 p-4">Форма працює з увімкненим JavaScript. Також можна зателефонувати.</p></noscript>
+
+    <div class="mt-8 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <form id="booking" class="card grid gap-5 p-6" novalidate>
+        <div id="quote" class="rounded-xl border-2 border-accent bg-soft p-4" hidden>
+          <p class="font-semibold">Ваш розрахунок</p>
+          <p id="quoteText" class="mt-1"></p>
+          <a id="quoteEdit" class="mt-1 inline-flex min-h-10 items-center underline" href="calculator.html">Змінити в калькуляторі</a>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="label" for="name">Ім’я *</label>
+            <input class="field" id="name" name="name" type="text" autocomplete="name" maxlength="50" required aria-describedby="nameError">
+            <p class="err" id="nameError"></p>
+          </div>
+          <div>
+            <label class="label" for="phone">Телефон *</label>
+            <input class="field" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" required aria-describedby="phoneHint phoneError">
+            <p class="hint" id="phoneHint">Можна починати з 0: префікс додасться сам.</p>
+            <p class="err" id="phoneError"></p>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="email">Електронна пошта *</label>
+          <input class="field" id="email" name="email" type="email" autocomplete="email" maxlength="100" required aria-describedby="emailError">
+          <p class="err" id="emailError"></p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="label" for="date">Дата *</label>
+            <input class="field" id="date" name="date" type="date" required aria-describedby="dateError">
+            <p class="err" id="dateError"></p>
+          </div>
+          <div>
+            <label class="label" for="time">Час початку *</label>
+            <input class="field" id="time" name="time" type="time" required aria-describedby="timeError">
+            <p class="err" id="timeError"></p>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="topic">Подія</label>
+          <select class="field" id="topic" name="topic">
+            <option value="wedding">Весілля</option>
+            <option value="photo">Фотосесія</option>
+            <option value="business">Ділова подія</option>
+            <option value="other">Інше</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="message">Побажання</label>
+          <textarea class="field" id="message" name="message" rows="4" maxlength="1000" aria-describedby="messageError"></textarea>
+          <p class="err" id="messageError"></p>
+        </div>
+        <div>
+          <label class="check-row"><input type="checkbox" id="consent" name="consent" required aria-describedby="consentError"><span>Погоджуюсь на обробку вказаних даних для відповіді на заявку *</span></label>
+          <p class="err" id="consentError"></p>
+        </div>
+        <button type="submit" class="btn-primary" id="submitButton" disabled>Перевірити й надіслати</button>
+      </form>
+
+      <div class="grid gap-6">
+        <section class="card p-6" aria-labelledby="reachTitle">
+          <h2 id="reachTitle" class="h3">Зв’яжіться з нами</h2>
+          <ul class="mt-3">
+            <li><a class="inline-flex min-h-12 items-center underline" href="tel:+380320000000">+380&nbsp;32&nbsp;000&nbsp;00&nbsp;00</a></li>
+            <li><a class="inline-flex min-h-12 items-center underline" href="mailto:hello@retroavto.ua">hello@retroavto.ua</a></li>
+            <li class="py-2">Львів, вул. Під Дубом, 7а</li>
+          </ul>
+          <p class="text-sm text-muted">Щодня з 9:00 до 21:00. Контакти демонстраційні.</p>
+        </section>
+
+        <section class="card p-6" aria-labelledby="weatherTitle">
+          <h2 id="weatherTitle" class="h3">Погода у Львові</h2>
+          <p class="mt-2 text-sm text-muted">Дані Open-Meteo, запит надсилається після натискання.</p>
+          <p id="weatherResult" class="mt-3" role="status"></p>
+          <button type="button" class="btn-outline mt-3" id="weatherButton">Показати погоду</button>
+        </section>
+
+        <div class="embed" data-embed="https://www.google.com/maps?q=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2,%20%D0%B2%D1%83%D0%BB.%20%D0%9F%D1%96%D0%B4%20%D0%94%D1%83%D0%B1%D0%BE%D0%BC,%207%D0%B0&amp;output=embed" data-embed-title="Карта: Львів, вул. Під Дубом, 7а">
+          <p class="text-muted">Карта завантажиться після натискання. Тоді ваш браузер звернеться до Google.</p>
+          <button type="button" class="btn-primary" data-embed-load>Показати карту</button>
+          <a class="text-sm underline" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C+%D0%B2%D1%83%D0%BB.+%D0%9F%D1%96%D0%B4+%D0%94%D1%83%D0%B1%D0%BE%D0%BC%2C+7%D0%B0" target="_blank" rel="noopener">Відкрити в Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="successDialog" class="modal" aria-labelledby="successTitle">
+  <h2 id="successTitle" class="h3">Заявку перевірено</h2>
+  <p class="mt-3">Усі поля заповнені правильно. Це демонстрація: дані <strong>нікуди не надіслано</strong> й ніде не збережено.</p>
+  <p id="successDetails" class="mt-3 text-muted"></p>
+  <form method="dialog" class="mt-5"><button class="btn-primary" type="submit">Закрити</button></form>
+</dialog>
